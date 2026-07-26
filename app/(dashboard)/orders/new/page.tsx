@@ -1,0 +1,4 @@
+﻿import { PageHeader } from "@/components/dashboard-layout";
+import { OrderForm } from "@/features/orders/order-form";
+import { masterData } from "@/features/master-data/service";
+export default async function NewOrderPage(){const [templates,allItems,materials]=await Promise.all([masterData.templates(),masterData.templateItems(),masterData.materials()]);const options=templates.map(template=>({id:template.id,productName:template.productName,estimatedProductionDays:template.estimatedProductionDays,items:allItems.filter(item=>item.templateId===template.id).map(item=>{const material=materials.find(value=>value.id===item.materialId);return {materialName:material?.name??"Unknown material",quantity:item.quantity,unit:item.unit,required:item.required,estimatedUnitCost:material?.costPerUnit??0};})}));return <><PageHeader title="Create Order" description="The selected product template determines materials, workflow, and tasks."/><OrderForm templates={options}/></>}

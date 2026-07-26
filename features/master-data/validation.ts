@@ -1,0 +1,7 @@
+﻿import { z } from "zod";
+const id=z.string().min(1);
+export const categorySchema=z.object({name:z.string().min(2,"Name is required").max(100),description:z.string().max(500),active:z.boolean()});
+export const materialSchema=z.object({sku:z.string().min(1,"SKU is required").max(64),name:z.string().min(2,"Name is required").max(120),categoryId:id,unit:z.string().min(1,"Unit is required"),costPerUnit:z.coerce.number().min(0),currentStock:z.coerce.number().min(0),minimumStock:z.coerce.number().min(0),supplierId:z.string(),notes:z.string().max(1000),active:z.boolean()});
+export const resourceSchema=z.object({name:z.string().min(2,"Name is required").max(120),type:z.enum(["Pattern Master","Maker","Supplier","Courier","Designer","Quality Inspector","Packing Staff"]),phone:z.string().max(30),whatsapp:z.string().max(30),email:z.union([z.literal(""),z.email("Enter a valid email")]),city:z.string().max(100),averageCompletionTime:z.coerce.number().min(0),status:z.enum(["Available","Busy","Unavailable","Inactive"]),notes:z.string().max(1000)});
+export const templateItemSchema=z.object({materialId:id,quantity:z.coerce.number().positive(),unit:z.string().min(1),required:z.boolean(),notes:z.string().max(500)});
+export const productTemplateSchema=z.object({productName:z.string().min(2,"Product name is required").max(120),categoryId:id,estimatedProductionDays:z.coerce.number().positive(),description:z.string().max(1000),items:z.array(templateItemSchema).min(1,"Add at least one material")});
